@@ -2,8 +2,8 @@
 
 ## 動作環境
 
-- Ubuntu 22.04
-- ROS 2 Humble
+- Ubuntu 24.04 + ROS 2 Jazzy (推奨)
+- または Ubuntu 22.04 + ROS 2 Humble
 
 ## ビルドツールのインストール
 
@@ -24,6 +24,13 @@
 
 3. **colcon 用の Gradle 拡張をインストールする**
 
+    Ubuntu 24.04 (Jazzy) の場合:
+    ```bash
+    python3 -m pip install --break-system-packages -U git+https://github.com/colcon/colcon-gradle
+    python3 -m pip install --break-system-packages --no-deps -U git+https://github.com/colcon/colcon-ros-gradle
+    ```
+
+    Ubuntu 22.04 (Humble) の場合:
     ```bash
     python3 -m pip install -U git+https://github.com/colcon/colcon-gradle
     python3 -m pip install --no-deps -U git+https://github.com/colcon/colcon-ros-gradle
@@ -33,6 +40,14 @@
 
 1. **ROS 2 Java リポジトリをワークスペースにダウンロードする**
 
+    ROS 2 Jazzy の場合:
+    ```bash
+    mkdir -p ~/ros2_java_ws/src
+    cd ~/ros2_java_ws
+    curl -skL https://raw.githubusercontent.com/minecraft-ros2/minecraft_ros2/jazzy-support/ros2_java_desktop_jazzy.repos | vcs import src
+    ```
+
+    ROS 2 Humble の場合:
     ```bash
     mkdir -p ~/ros2_java_ws/src
     cd ~/ros2_java_ws

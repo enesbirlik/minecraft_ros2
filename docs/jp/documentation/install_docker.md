@@ -2,9 +2,10 @@
 
 ## 動作環境
 
-- Ubuntu 22.04
+- Ubuntu 24.04 (または Humble 使用時は Ubuntu 22.04)
 - Docker
 - NVIDIA Container Toolkit
+- ROS 2 Jazzy (デフォルト) または Humble
 
 ## 環境構築方法
 

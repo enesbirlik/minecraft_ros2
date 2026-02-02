@@ -2,9 +2,10 @@
 
 ## System Requirements
 
-* Ubuntu 22.04
+* Ubuntu 24.04 (or Ubuntu 22.04 with Humble)
 * Docker
 * NVIDIA Container Toolkit
+* ROS 2 Jazzy (default) or Humble
 
 ## How to Set Up the Environment
 

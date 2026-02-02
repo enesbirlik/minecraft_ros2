@@ -1,7 +1,10 @@
 services:
   minecraft:
-    build: .
-    image: minecraft-ros2/minecraft-ros2-local-build
+    build:
+      context: .
+      args:
+        ROS_DISTRO: ${ROS_DISTRO:-jazzy}
+    image: minecraft-ros2/minecraft-ros2-local-build:${ROS_DISTRO:-jazzy}
     pull_policy: never
     command: ./runClient.sh
     environment:
@@ -19,7 +22,7 @@ services:
               count: all
 
   rviz:
-    image: minecraft-ros2/minecraft-ros2-local-build
+    image: minecraft-ros2/minecraft-ros2-local-build:${ROS_DISTRO:-jazzy}
     pull_policy: never
     command: ./runRviz.sh
     environment:

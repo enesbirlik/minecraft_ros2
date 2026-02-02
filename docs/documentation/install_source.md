@@ -2,8 +2,8 @@
 
 ## System Requirements
 
-* Ubuntu 22.04
-* ROS 2 Humble
+* Ubuntu 24.04 with ROS 2 Jazzy (recommended)
+* Or Ubuntu 22.04 with ROS 2 Humble
 
 ## Install Build Tools
 
@@ -25,6 +25,13 @@
 
 3. **Install Gradle extensions for colcon**
 
+   For Ubuntu 24.04 (Jazzy):
+   ```bash
+   python3 -m pip install --break-system-packages -U git+https://github.com/colcon/colcon-gradle
+   python3 -m pip install --break-system-packages --no-deps -U git+https://github.com/colcon/colcon-ros-gradle
+   ```
+
+   For Ubuntu 22.04 (Humble):
    ```bash
    python3 -m pip install -U git+https://github.com/colcon/colcon-gradle
    python3 -m pip install --no-deps -U git+https://github.com/colcon/colcon-ros-gradle
@@ -35,6 +42,14 @@
 
 1. **Download the ROS 2 Java repositories into a workspace**
 
+   For ROS 2 Jazzy:
+   ```bash
+   mkdir -p ros2_java_ws/src
+   cd ros2_java_ws
+   curl -skL https://raw.githubusercontent.com/minecraft-ros2/minecraft_ros2/jazzy-support/ros2_java_desktop_jazzy.repos | vcs import src
+   ```
+
+   For ROS 2 Humble:
    ```bash
    mkdir -p ros2_java_ws/src
    cd ros2_java_ws

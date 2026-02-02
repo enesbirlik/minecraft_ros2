@@ -1,16 +1,19 @@
 #!/bin/bash
 
-# Dockerイメージ名とタグ
+# Docker image name and tag
 IMAGE_NAME="minecraft_ros2"
-TAG="latest"
+ROS_DISTRO="${ROS_DISTRO:-jazzy}"
+TAG="${ROS_DISTRO}"
 
-# Dockerビルド
-docker build -t ${IMAGE_NAME}:${TAG} .
+echo "Building for ROS 2 ${ROS_DISTRO}..."
 
-# ビルド結果の確認
+# Docker build with ROS_DISTRO argument
+docker build --build-arg ROS_DISTRO=${ROS_DISTRO} -t ${IMAGE_NAME}:${TAG} .
+
+# Check build result
 if [ $? -eq 0 ]; then
-    echo "Dockerイメージのビルドに成功しました: ${IMAGE_NAME}:${TAG}"
+    echo "Docker image built successfully: ${IMAGE_NAME}:${TAG}"
 else
-    echo "Dockerイメージのビルドに失敗しました"
+    echo "Docker image build failed"
     exit 1
 fi

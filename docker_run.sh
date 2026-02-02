@@ -5,7 +5,8 @@ if type nvidia-container-runtime >/dev/null 2>&1; then
   GPU_OPT="--gpus all"
 fi
 
-GRADLE_VOLUME="minecraft_ros2_gradle_cache"
+ROS_DISTRO="${ROS_DISTRO:-jazzy}"
+GRADLE_VOLUME="minecraft_ros2_gradle_cache_${ROS_DISTRO}"
 docker volume inspect "$GRADLE_VOLUME" >/dev/null 2>&1 \
   || docker volume create "$GRADLE_VOLUME" >/dev/null
 
@@ -14,6 +15,8 @@ if [ ! -d ~/.minecraft ]; then
   echo "Created ~/.minecraft directory"
 fi
 
+echo "Running with ROS 2 ${ROS_DISTRO}..."
+
 docker run -it --rm \
   $GPU_OPT \
   --env="DISPLAY=$DISPLAY" \
@@ -21,6 +24,6 @@ docker run -it --rm \
   --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
   --mount source="$GRADLE_VOLUME",target=/root/.gradle \
   -v ~/.minecraft:/ws/minecraft_ros2/run \
-  minecraft_ros2:latest \
+  minecraft_ros2:${ROS_DISTRO} \
   /bin/bash ./runClient.sh
 xhost -local:root
